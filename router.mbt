@@ -1,11 +1,12 @@
 ///|
 /// Learned routing table entry mapping a MAVLink `(sysid, compid)` address to a physical/logical link port.
+#derive(Eq, Debug)
 pub(all) struct RouteEntry {
   sysid : Byte
   compid : Byte
   mut port_id : Int32
   mut frames_routed : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend RouteEntry with Eq::{not_equal, equal}
@@ -56,12 +57,13 @@ pub fn extract_message_target(msg : MavMessage) -> (Byte, Byte)? {
 ///|
 /// Multi-link MAVLink v2 packet router (modeled after `mavlink-router` / `MAVProxy`)
 /// with automatic source-address learning, unicast target resolution, and split-horizon loop prevention.
+#derive(Eq, Debug)
 pub(all) struct MavRouter {
   ports : Array[Int32]
   routes : Array[RouteEntry]
   mut unicast_forwarded : Int32
   mut broadcast_flooded : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavRouter with Eq::{not_equal, equal}

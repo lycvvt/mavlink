@@ -1,12 +1,13 @@
 ///|
 /// Reference golden vector entry for a standard MAVLink message (`ID`, `name`, `CRC_EXTRA`, `base_len`, `max_len`).
+#derive(Eq, Debug)
 pub(all) struct GoldenDialectEntry {
   msg_id : UInt32
   name : String
   expected_crc_extra : Byte
   expected_base_len : Int32
   expected_max_len : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend GoldenDialectEntry with Eq::{not_equal, equal}
@@ -455,6 +456,7 @@ pub fn official_60_golden_table() -> Array[GoldenDialectEntry] {
 
 ///|
 /// Quantitative bandwidth reduction report comparing untrimmed payloads vs MAVLink v2 zero-trimmed frames.
+#derive(Eq, Debug)
 pub(all) struct ZeroTrimmingBandwidthReport {
   total_frames : Int32
   untrimmed_payload_bytes : Int32
@@ -464,7 +466,7 @@ pub(all) struct ZeroTrimmingBandwidthReport {
   saved_bytes : Int32
   payload_saving_pct : Double
   wire_saving_pct : Double
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ZeroTrimmingBandwidthReport with Eq::{not_equal, equal}
@@ -636,13 +638,14 @@ pub fn evaluate_zero_trimming_bandwidth() -> ZeroTrimmingBandwidthReport {
 
 ///|
 /// Stress benchmark report for `FrameParser` under UART noise injection and chunk fragmentation.
+#derive(Eq, Debug)
 pub(all) struct NoisyStreamStressReport {
   transmitted_frames : Int32
   recovered_frames : Int32
   total_stream_bytes : Int32
   injected_noise_bytes : Int32
   detected_dropped_packets : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend NoisyStreamStressReport with Eq::{not_equal, equal}
@@ -774,13 +777,14 @@ pub fn evaluate_noisy_stream_recovery(
 ///|
 /// Quantitative wire comparison between MAVLink v1 (`0xFE`, 6B header, untrimmed base payload)
 /// and MAVLink v2 (`0xFD`, 10B header, zero-trimmed payload).
+#derive(Eq, Debug)
 pub(all) struct ProtocolComparisonReport {
   total_frames : Int32
   v1_total_wire_bytes : Int32
   v2_total_wire_bytes : Int32
   net_v2_wire_saved_bytes : Int32
   v2_vs_v1_reduction_pct : Double
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ProtocolComparisonReport with Eq::{not_equal, equal}
@@ -930,6 +934,7 @@ pub fn evaluate_v1_vs_v2_efficiency() -> ProtocolComparisonReport {
 
 ///|
 /// Cryptographic packet signing and anti-replay attack audit report.
+#derive(Eq, Debug)
 pub(all) struct SigningSecurityAuditReport {
   valid_signed_transmitted : Int32
   valid_signed_accepted : Int32
@@ -938,7 +943,7 @@ pub(all) struct SigningSecurityAuditReport {
   unsigned_wire_bytes : Int32
   signed_wire_bytes : Int32
   signing_overhead_pct : Double
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend SigningSecurityAuditReport with Eq::{not_equal, equal}

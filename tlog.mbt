@@ -1,9 +1,10 @@
 ///|
 /// Single timestamped MAVLink frame entry from a QGroundControl / MissionPlanner `.tlog` telemetry log.
+#derive(Eq, Debug)
 pub(all) struct TlogEntry {
   timestamp_usec : UInt64
   frame : MavFrame
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend TlogEntry with Eq::{not_equal, equal}
@@ -71,10 +72,11 @@ pub fn decode_tlog_stream(
 
 ///|
 /// Stateful QGroundControl `.tlog` binary telemetry recorder.
+#derive(Eq, Debug)
 pub(all) struct TlogRecorder {
   buf : Array[Byte]
   mut entry_count : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend TlogRecorder with Eq::{not_equal, equal}

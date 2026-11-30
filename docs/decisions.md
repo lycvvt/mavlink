@@ -24,17 +24,17 @@
 
 ---
 
-## ADR-003：适配 MoonBit `0.1.20261028` 零告警规范（`pub extend` 与 `@debug.Debug`）
+## ADR-003：适配 `moonc v1.0.0-rc1` 零告警规范（`#derive(Eq, Debug)` 与 `pub extend`）
 
-- **背景**：最新 MoonBit 编译器 `moonc v0.10.18` 弃用了 `derive(Show)`，并针对 `pub(all)` 类型的隐式方法解析新增了 Warning `[0079]` (`implicit_impl_as_method`)。
+- **背景**：`moonc v1.0.0-rc1` 将后置 `derive(...)` 语法正式迁移至前置属性 `#derive(...)`，弃用了 `Show` 派生，并要求 `pub(all)` 类型显式暴露派生特征方法以避免 Warning `[0079]` 与 Warning `[0027]`。
 - **决策**：
-  1. 所有公开结构体与枚举统一使用 `derive(Eq, Debug)`；
+  1. 所有手写与自动生成的公开结构体、枚举统一在声明前标注 `#derive(Eq, Debug)`；
   2. 手写模块与代码生成器输出的每个 `pub(all)` 类型均显式附带：
      ```moonbit
      pub extend TypeName with Eq::{not_equal, equal}
      pub extend TypeName with @debug.Debug::{to_repr}
      ```
-- **收益**：整个工程（含自动生成的 1000+ 行方言代码、CLI 与 3 个独立示例包）在 `moon check`、`moon test`、`moon build --target wasm-gc` 下均实现 **0 warnings, 0 errors**。
+- **收益**：整个工程（含自动生成的 7,600+ 行方言代码、3 个 CLI 与 5 个独立示例包）在 `moonc v1.0.0-rc1` 下的 `moon fmt --check`、`moon check`、`moon test`、`moon build --target wasm-gc` 均实现 **0 warnings, 0 errors**。
 
 ---
 

@@ -272,10 +272,11 @@ pub fn decode_frame(
 
 ///|
 /// Streaming parser event emitted when feeding arbitrary byte chunks.
+#derive(Eq, Debug)
 pub(all) enum ParseStreamEvent {
   FrameDecoded(MavFrame)
   FrameError(MavError)
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ParseStreamEvent with Eq::{not_equal, equal}
@@ -286,6 +287,7 @@ pub extend ParseStreamEvent with @debug.Debug::{to_repr}
 ///|
 /// Stateful streaming MAVLink v1/v2 frame parser with noise recovery,
 /// partial-packet buffering, and sequence-gap packet-drop tracking.
+#derive(Eq, Debug)
 pub(all) struct FrameParser {
   buffer : Array[Byte]
   mut packets_received : UInt32
@@ -293,7 +295,7 @@ pub(all) struct FrameParser {
   mut crc_errors : UInt32
   mut noise_bytes_skipped : UInt32
   mut last_seq : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend FrameParser with Eq::{not_equal, equal}

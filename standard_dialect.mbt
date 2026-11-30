@@ -5,12 +5,13 @@
 
 ///|
 /// Micro air vehicle / autopilot classes.
+#derive(Eq, Debug)
 pub(all) enum MavAutopilot {
   Generic
   Ardupilotmega
   Invalid
   Px4
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavAutopilot with Eq::{not_equal, equal}
@@ -43,6 +44,7 @@ pub fn MavAutopilot::from_uint(v : UInt32) -> MavAutopilot? {
 
 ///|
 /// MAVLINK component type reported in HEARTBEAT message.
+#derive(Eq, Debug)
 pub(all) enum MavType {
   Generic
   FixedWing
@@ -53,7 +55,7 @@ pub(all) enum MavType {
   Hexarotor
   Octorotor
   VtolTailsitter
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavType with Eq::{not_equal, equal}
@@ -96,6 +98,7 @@ pub fn MavType::from_uint(v : UInt32) -> MavType? {
 
 ///|
 /// These flags encode the MAV mode.
+#derive(Eq, Debug)
 pub(all) enum MavModeFlag {
   CustomModeEnabled
   TestEnabled
@@ -105,7 +108,7 @@ pub(all) enum MavModeFlag {
   HilEnabled
   ManualInputEnabled
   SafetyArmed
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavModeFlag with Eq::{not_equal, equal}
@@ -146,6 +149,7 @@ pub fn MavModeFlag::from_uint(v : UInt32) -> MavModeFlag? {
 
 ///|
 /// Indicates the current state of the vehicle.
+#derive(Eq, Debug)
 pub(all) enum MavState {
   Uninit
   Boot
@@ -156,7 +160,7 @@ pub(all) enum MavState {
   Emergency
   Poweroff
   FlightTermination
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavState with Eq::{not_equal, equal}
@@ -199,6 +203,7 @@ pub fn MavState::from_uint(v : UInt32) -> MavState? {
 
 ///|
 /// Component ids (values) for the different types and instances of onboard hardware/software.
+#derive(Eq, Debug)
 pub(all) enum MavComponent {
   MavCompIdAll
   MavCompIdAutopilot1
@@ -207,7 +212,7 @@ pub(all) enum MavComponent {
   MavCompIdMissionplanner
   MavCompIdOnboardComputer
   MavCompIdGps
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavComponent with Eq::{not_equal, equal}
@@ -246,6 +251,7 @@ pub fn MavComponent::from_uint(v : UInt32) -> MavComponent? {
 
 ///|
 /// Commands to be executed by the MAV.
+#derive(Eq, Debug)
 pub(all) enum MavCmd {
   NavWaypoint
   NavLoiterUnlim
@@ -259,7 +265,7 @@ pub(all) enum MavCmd {
   SetMessageInterval
   RequestMessage
   RequestAutopilotCapabilities
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavCmd with Eq::{not_equal, equal}
@@ -308,6 +314,7 @@ pub fn MavCmd::from_uint(v : UInt32) -> MavCmd? {
 
 ///|
 /// Result from a MAVLink command (MAV_CMD).
+#derive(Eq, Debug)
 pub(all) enum MavResult {
   Accepted
   TemporarilyRejected
@@ -316,7 +323,7 @@ pub(all) enum MavResult {
   Failed
   InProgress
   Cancelled
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavResult with Eq::{not_equal, equal}
@@ -355,6 +362,7 @@ pub fn MavResult::from_uint(v : UInt32) -> MavResult? {
 
 ///|
 /// Indicates the severity level, generally used for status messages.
+#derive(Eq, Debug)
 pub(all) enum MavSeverity {
   Emergency
   Alert
@@ -364,7 +372,7 @@ pub(all) enum MavSeverity {
   Notice
   Info
   Debug
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavSeverity with Eq::{not_equal, equal}
@@ -405,6 +413,7 @@ pub fn MavSeverity::from_uint(v : UInt32) -> MavSeverity? {
 
 ///|
 /// Type of GPS fix.
+#derive(Eq, Debug)
 pub(all) enum GpsFixType {
   NoGps
   NoFix
@@ -413,7 +422,7 @@ pub(all) enum GpsFixType {
   Dgps
   RtkFloat
   RtkFixed
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend GpsFixType with Eq::{not_equal, equal}
@@ -452,6 +461,7 @@ pub fn GpsFixType::from_uint(v : UInt32) -> GpsFixType? {
 
 ///|
 /// Coordinate frames used by MAVLink mission items and position messages.
+#derive(Eq, Debug)
 pub(all) enum MavCoordFrame {
   Global
   LocalNed
@@ -461,7 +471,7 @@ pub(all) enum MavCoordFrame {
   GlobalInt
   GlobalRelativeAltInt
   BodyNed
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavCoordFrame with Eq::{not_equal, equal}
@@ -502,6 +512,7 @@ pub fn MavCoordFrame::from_uint(v : UInt32) -> MavCoordFrame? {
 
 ///|
 /// Result of a MAVLink mission operation (MAV_MISSION_ACK).
+#derive(Eq, Debug)
 pub(all) enum MavMissionResult {
   MavMissionAccepted
   MavMissionError
@@ -512,7 +523,7 @@ pub(all) enum MavMissionResult {
   MavMissionInvalidSequence
   MavMissionDenied
   MavMissionOperationCancelled
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavMissionResult with Eq::{not_equal, equal}
@@ -555,12 +566,13 @@ pub fn MavMissionResult::from_uint(v : UInt32) -> MavMissionResult? {
 
 ///|
 /// Type of mission items being requested, uploaded, or cleared.
+#derive(Eq, Debug)
 pub(all) enum MavMissionType {
   Mission
   Fence
   Rally
   All
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavMissionType with Eq::{not_equal, equal}
@@ -593,6 +605,7 @@ pub fn MavMissionType::from_uint(v : UInt32) -> MavMissionType? {
 
 ///|
 /// Specifies the datatype of a MAVLink parameter.
+#derive(Eq, Debug)
 pub(all) enum MavParamType {
   Uint8
   Int8
@@ -604,7 +617,7 @@ pub(all) enum MavParamType {
   Int64
   Real32
   Real64
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavParamType with Eq::{not_equal, equal}
@@ -649,6 +662,7 @@ pub fn MavParamType::from_uint(v : UInt32) -> MavParamType? {
 
 ///|
 /// Data stream IDs for telemetry rate configuration.
+#derive(Eq, Debug)
 pub(all) enum MavDataStream {
   All
   RawSensors
@@ -659,7 +673,7 @@ pub(all) enum MavDataStream {
   Extra1
   Extra2
   Extra3
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavDataStream with Eq::{not_equal, equal}
@@ -702,13 +716,14 @@ pub fn MavDataStream::from_uint(v : UInt32) -> MavDataStream? {
 
 ///|
 /// Enumeration of distance sensor types.
+#derive(Eq, Debug)
 pub(all) enum MavDistanceSensor {
   Laser
   Ultrasound
   Infrared
   Radar
   Unknown
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavDistanceSensor with Eq::{not_equal, equal}
@@ -743,6 +758,7 @@ pub fn MavDistanceSensor::from_uint(v : UInt32) -> MavDistanceSensor? {
 
 ///|
 /// Enumeration of sensor orientation, according to its rotations.
+#derive(Eq, Debug)
 pub(all) enum MavSensorOrientation {
   MavSensorRotationNone
   MavSensorRotationYaw45
@@ -750,7 +766,7 @@ pub(all) enum MavSensorOrientation {
   MavSensorRotationYaw180
   MavSensorRotationYaw270
   MavSensorRotationPitch270
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavSensorOrientation with Eq::{not_equal, equal}
@@ -787,13 +803,14 @@ pub fn MavSensorOrientation::from_uint(v : UInt32) -> MavSensorOrientation? {
 
 ///|
 /// Enumeration of landed detector states.
+#derive(Eq, Debug)
 pub(all) enum MavLandedState {
   Undefined
   OnGround
   InAir
   Takeoff
   Landing
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavLandedState with Eq::{not_equal, equal}
@@ -828,13 +845,14 @@ pub fn MavLandedState::from_uint(v : UInt32) -> MavLandedState? {
 
 ///|
 /// Enumeration of VTOL states.
+#derive(Eq, Debug)
 pub(all) enum MavVtolState {
   Undefined
   TransitionToFw
   TransitionToMc
   Mc
   Fw
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavVtolState with Eq::{not_equal, equal}
@@ -869,6 +887,7 @@ pub fn MavVtolState::from_uint(v : UInt32) -> MavVtolState? {
 
 ///|
 /// Specifies the datatype of a MAVLink extended parameter.
+#derive(Eq, Debug)
 pub(all) enum MavParamExtType {
   Uint8
   Int8
@@ -881,7 +900,7 @@ pub(all) enum MavParamExtType {
   Real32
   Real64
   Custom
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavParamExtType with Eq::{not_equal, equal}
@@ -928,12 +947,13 @@ pub fn MavParamExtType::from_uint(v : UInt32) -> MavParamExtType? {
 
 ///|
 /// Result from a MAVLink extended parameter transaction.
+#derive(Eq, Debug)
 pub(all) enum ParamAck {
   Accepted
   ValueUnsupported
   Failed
   InProgress
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ParamAck with Eq::{not_equal, equal}
@@ -966,6 +986,7 @@ pub fn ParamAck::from_uint(v : UInt32) -> ParamAck? {
 
 ///|
 /// Bitmap to indicate which dimensions should be ignored by the vehicle.
+#derive(Eq, Debug)
 pub(all) enum PositionTargetTypemask {
   XIgnore
   YIgnore
@@ -979,7 +1000,7 @@ pub(all) enum PositionTargetTypemask {
   ForceSet
   YawIgnore
   YawRateIgnore
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend PositionTargetTypemask with Eq::{not_equal, equal}
@@ -1028,13 +1049,14 @@ pub fn PositionTargetTypemask::from_uint(v : UInt32) -> PositionTargetTypemask? 
 
 ///|
 /// Bitmap to indicate which dimensions should be ignored by the vehicle.
+#derive(Eq, Debug)
 pub(all) enum AttitudeTargetTypemask {
   BodyRollRateIgnore
   BodyPitchRateIgnore
   BodyYawRateIgnore
   ThrottleIgnore
   AttitudeIgnore
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend AttitudeTargetTypemask with Eq::{not_equal, equal}
@@ -1070,6 +1092,7 @@ pub fn AttitudeTargetTypemask::from_uint(v : UInt32) -> AttitudeTargetTypemask? 
 ///|
 /// The heartbeat message shows that a system or component is present and responding.
 /// - MAVLink Message `HEARTBEAT` (ID: 0, CRC_EXTRA: 50, base_len: 9B, max_len: 9B)
+#derive(Eq, Debug)
 pub(all) struct Heartbeat {
   mav_type : Byte
   autopilot : Byte
@@ -1077,7 +1100,7 @@ pub(all) struct Heartbeat {
   custom_mode : UInt32
   system_status : Byte
   mavlink_version : Byte
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend Heartbeat with Eq::{not_equal, equal}
@@ -1162,6 +1185,7 @@ pub fn Heartbeat::decode_payload(
 ///|
 /// The general system state.
 /// - MAVLink Message `SYS_STATUS` (ID: 1, CRC_EXTRA: 124, base_len: 31B, max_len: 31B)
+#derive(Eq, Debug)
 pub(all) struct SysStatus {
   onboard_control_sensors_present : UInt32
   onboard_control_sensors_enabled : UInt32
@@ -1176,7 +1200,7 @@ pub(all) struct SysStatus {
   errors_count2 : UInt32
   errors_count3 : UInt32
   errors_count4 : UInt32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend SysStatus with Eq::{not_equal, equal}
@@ -1303,10 +1327,11 @@ pub fn SysStatus::decode_payload(
 ///|
 /// The system time is the time of the master clock, typically the computer clock of the main onboard computer.
 /// - MAVLink Message `SYSTEM_TIME` (ID: 2, CRC_EXTRA: 137, base_len: 12B, max_len: 12B)
+#derive(Eq, Debug)
 pub(all) struct SystemTime {
   time_unix_usec : UInt64
   time_boot_ms : UInt32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend SystemTime with Eq::{not_equal, equal}
@@ -1367,12 +1392,13 @@ pub fn SystemTime::decode_payload(
 ///|
 /// A ping message either requesting or responding to a ping.
 /// - MAVLink Message `PING` (ID: 4, CRC_EXTRA: 237, base_len: 14B, max_len: 14B)
+#derive(Eq, Debug)
 pub(all) struct Ping {
   time_usec : UInt64
   seq : UInt32
   target_system : Byte
   target_component : Byte
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend Ping with Eq::{not_equal, equal}
@@ -1440,11 +1466,12 @@ pub fn Ping::decode_payload(
 ///|
 /// Set the system mode, as defined by enum MAV_MODE.
 /// - MAVLink Message `SET_MODE` (ID: 11, CRC_EXTRA: 89, base_len: 6B, max_len: 6B)
+#derive(Eq, Debug)
 pub(all) struct SetMode {
   target_system : Byte
   base_mode : Byte
   custom_mode : UInt32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend SetMode with Eq::{not_equal, equal}
@@ -1507,12 +1534,13 @@ pub fn SetMode::decode_payload(
 ///|
 /// Request to read the onboard parameter with the param_id string id.
 /// - MAVLink Message `PARAM_REQUEST_READ` (ID: 20, CRC_EXTRA: 214, base_len: 20B, max_len: 20B)
+#derive(Eq, Debug)
 pub(all) struct ParamRequestRead {
   target_system : Byte
   target_component : Byte
   param_id : String
   param_index : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ParamRequestRead with Eq::{not_equal, equal}
@@ -1583,10 +1611,11 @@ pub fn ParamRequestRead::decode_payload(
 ///|
 /// Request all parameters of this component.
 /// - MAVLink Message `PARAM_REQUEST_LIST` (ID: 21, CRC_EXTRA: 159, base_len: 2B, max_len: 2B)
+#derive(Eq, Debug)
 pub(all) struct ParamRequestList {
   target_system : Byte
   target_component : Byte
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ParamRequestList with Eq::{not_equal, equal}
@@ -1647,13 +1676,14 @@ pub fn ParamRequestList::decode_payload(
 ///|
 /// Emit the value of a onboard parameter.
 /// - MAVLink Message `PARAM_VALUE` (ID: 22, CRC_EXTRA: 220, base_len: 25B, max_len: 25B)
+#derive(Eq, Debug)
 pub(all) struct ParamValue {
   param_id : String
   param_value : Float
   param_type : Byte
   param_count : UInt32
   param_index : UInt32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ParamValue with Eq::{not_equal, equal}
@@ -1729,13 +1759,14 @@ pub fn ParamValue::decode_payload(
 ///|
 /// Set a parameter value (write new value to permanent storage).
 /// - MAVLink Message `PARAM_SET` (ID: 23, CRC_EXTRA: 168, base_len: 23B, max_len: 23B)
+#derive(Eq, Debug)
 pub(all) struct ParamSet {
   target_system : Byte
   target_component : Byte
   param_id : String
   param_value : Float
   param_type : Byte
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ParamSet with Eq::{not_equal, equal}
@@ -1808,6 +1839,7 @@ pub fn ParamSet::decode_payload(
 ///|
 /// The global position, as returned by the Global Positioning System (GPS).
 /// - MAVLink Message `GPS_RAW_INT` (ID: 24, CRC_EXTRA: 24, base_len: 30B, max_len: 52B)
+#derive(Eq, Debug)
 pub(all) struct GpsRawInt {
   time_usec : UInt64
   fix_type : Byte
@@ -1825,7 +1857,7 @@ pub(all) struct GpsRawInt {
   vel_acc : UInt32
   hdg_acc : UInt32
   yaw : UInt32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend GpsRawInt with Eq::{not_equal, equal}
@@ -1973,6 +2005,7 @@ pub fn GpsRawInt::decode_payload(
 ///|
 /// The RAW IMU readings for the usual 9DOF sensor setup (scaled to milli-g / millirad/s).
 /// - MAVLink Message `SCALED_IMU` (ID: 26, CRC_EXTRA: 170, base_len: 22B, max_len: 24B)
+#derive(Eq, Debug)
 pub(all) struct ScaledImu {
   time_boot_ms : UInt32
   xacc : Int32
@@ -1985,7 +2018,7 @@ pub(all) struct ScaledImu {
   ymag : Int32
   zmag : Int32
   temperature : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ScaledImu with Eq::{not_equal, equal}
@@ -2103,6 +2136,7 @@ pub fn ScaledImu::decode_payload(
 ///|
 /// The RAW IMU readings for a 9DOF sensor, which is identified by the id (default IMU1).
 /// - MAVLink Message `RAW_IMU` (ID: 27, CRC_EXTRA: 144, base_len: 26B, max_len: 29B)
+#derive(Eq, Debug)
 pub(all) struct RawImu {
   time_usec : UInt64
   xacc : Int32
@@ -2116,7 +2150,7 @@ pub(all) struct RawImu {
   zmag : Int32
   id : Byte
   temperature : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend RawImu with Eq::{not_equal, equal}
@@ -2240,13 +2274,14 @@ pub fn RawImu::decode_payload(
 ///|
 /// The pressure readings for the typical setup of one absolute and differential pressure sensor.
 /// - MAVLink Message `SCALED_PRESSURE` (ID: 29, CRC_EXTRA: 115, base_len: 14B, max_len: 16B)
+#derive(Eq, Debug)
 pub(all) struct ScaledPressure {
   time_boot_ms : UInt32
   press_abs : Float
   press_diff : Float
   temperature : Int32
   temperature_press_diff : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ScaledPressure with Eq::{not_equal, equal}
@@ -2331,6 +2366,7 @@ pub fn ScaledPressure::decode_payload(
 ///|
 /// The attitude in the aeronautical frame (right-handed, Z-down, X-front, Y-right).
 /// - MAVLink Message `ATTITUDE` (ID: 30, CRC_EXTRA: 39, base_len: 28B, max_len: 28B)
+#derive(Eq, Debug)
 pub(all) struct Attitude {
   time_boot_ms : UInt32
   roll : Float
@@ -2339,7 +2375,7 @@ pub(all) struct Attitude {
   rollspeed : Float
   pitchspeed : Float
   yawspeed : Float
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend Attitude with Eq::{not_equal, equal}
@@ -2422,6 +2458,7 @@ pub fn Attitude::decode_payload(
 ///|
 /// The attitude in the aeronautical frame (right-handed, Z-down, X-front, Y-right), expressed as quaternion.
 /// - MAVLink Message `ATTITUDE_QUATERNION` (ID: 31, CRC_EXTRA: 246, base_len: 32B, max_len: 48B)
+#derive(Eq, Debug)
 pub(all) struct AttitudeQuaternion {
   time_boot_ms : UInt32
   q1 : Float
@@ -2432,7 +2469,7 @@ pub(all) struct AttitudeQuaternion {
   pitchspeed : Float
   yawspeed : Float
   repr_offset_q : FixedArray[Float]
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend AttitudeQuaternion with Eq::{not_equal, equal}
@@ -2551,6 +2588,7 @@ pub fn AttitudeQuaternion::decode_payload(
 ///|
 /// The filtered local position (e.g. fused computer vision and accelerometers) in NED frame.
 /// - MAVLink Message `LOCAL_POSITION_NED` (ID: 32, CRC_EXTRA: 185, base_len: 28B, max_len: 28B)
+#derive(Eq, Debug)
 pub(all) struct LocalPositionNed {
   time_boot_ms : UInt32
   x : Float
@@ -2559,7 +2597,7 @@ pub(all) struct LocalPositionNed {
   vx : Float
   vy : Float
   vz : Float
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend LocalPositionNed with Eq::{not_equal, equal}
@@ -2645,6 +2683,7 @@ pub fn LocalPositionNed::decode_payload(
 ///|
 /// The filtered global position (e.g. fused GPS and accelerometers).
 /// - MAVLink Message `GLOBAL_POSITION_INT` (ID: 33, CRC_EXTRA: 104, base_len: 28B, max_len: 28B)
+#derive(Eq, Debug)
 pub(all) struct GlobalPositionInt {
   time_boot_ms : UInt32
   lat : Int32
@@ -2655,7 +2694,7 @@ pub(all) struct GlobalPositionInt {
   vy : Int32
   vz : Int32
   hdg : UInt32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend GlobalPositionInt with Eq::{not_equal, equal}
@@ -2751,6 +2790,7 @@ pub fn GlobalPositionInt::decode_payload(
 ///|
 /// The RAW values of the RC channels received.
 /// - MAVLink Message `RC_CHANNELS_RAW` (ID: 35, CRC_EXTRA: 244, base_len: 22B, max_len: 22B)
+#derive(Eq, Debug)
 pub(all) struct RcChannelsRaw {
   time_boot_ms : UInt32
   port : Byte
@@ -2763,7 +2803,7 @@ pub(all) struct RcChannelsRaw {
   chan7_raw : UInt32
   chan8_raw : UInt32
   rssi : Byte
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend RcChannelsRaw with Eq::{not_equal, equal}
@@ -2881,6 +2921,7 @@ pub fn RcChannelsRaw::decode_payload(
 ///|
 /// The RAW values of the servo outputs (for RC input from the remote, use the RC_CHANNELS messages).
 /// - MAVLink Message `SERVO_OUTPUT_RAW` (ID: 36, CRC_EXTRA: 222, base_len: 21B, max_len: 37B)
+#derive(Eq, Debug)
 pub(all) struct ServoOutputRaw {
   time_usec : UInt32
   port : Byte
@@ -2900,7 +2941,7 @@ pub(all) struct ServoOutputRaw {
   servo14_raw : UInt32
   servo15_raw : UInt32
   servo16_raw : UInt32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ServoOutputRaw with Eq::{not_equal, equal}
@@ -3063,12 +3104,13 @@ pub fn ServoOutputRaw::decode_payload(
 ///|
 /// Request the information of the mission item with the sequence number seq.
 /// - MAVLink Message `MISSION_REQUEST` (ID: 40, CRC_EXTRA: 230, base_len: 4B, max_len: 5B)
+#derive(Eq, Debug)
 pub(all) struct MissionRequest {
   target_system : Byte
   target_component : Byte
   seq : UInt32
   mission_type : Byte
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MissionRequest with Eq::{not_equal, equal}
@@ -3142,11 +3184,12 @@ pub fn MissionRequest::decode_payload(
 ///|
 /// Set the mission item with sequence number seq as current item.
 /// - MAVLink Message `MISSION_SET_CURRENT` (ID: 41, CRC_EXTRA: 28, base_len: 4B, max_len: 4B)
+#derive(Eq, Debug)
 pub(all) struct MissionSetCurrent {
   target_system : Byte
   target_component : Byte
   seq : UInt32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MissionSetCurrent with Eq::{not_equal, equal}
@@ -3212,12 +3255,13 @@ pub fn MissionSetCurrent::decode_payload(
 ///|
 /// Message that announces the sequence number of the current active mission item.
 /// - MAVLink Message `MISSION_CURRENT` (ID: 42, CRC_EXTRA: 28, base_len: 2B, max_len: 6B)
+#derive(Eq, Debug)
 pub(all) struct MissionCurrent {
   seq : UInt32
   total : UInt32
   mission_state : Byte
   mission_mode : Byte
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MissionCurrent with Eq::{not_equal, equal}
@@ -3291,11 +3335,12 @@ pub fn MissionCurrent::decode_payload(
 ///|
 /// Request the overall list of mission items from the system/component.
 /// - MAVLink Message `MISSION_REQUEST_LIST` (ID: 43, CRC_EXTRA: 132, base_len: 2B, max_len: 3B)
+#derive(Eq, Debug)
 pub(all) struct MissionRequestList {
   target_system : Byte
   target_component : Byte
   mission_type : Byte
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MissionRequestList with Eq::{not_equal, equal}
@@ -3364,13 +3409,14 @@ pub fn MissionRequestList::decode_payload(
 ///|
 /// This message is emitted as response to MISSION_REQUEST_LIST by the MAV and to initiate a write transaction.
 /// - MAVLink Message `MISSION_COUNT` (ID: 44, CRC_EXTRA: 221, base_len: 4B, max_len: 9B)
+#derive(Eq, Debug)
 pub(all) struct MissionCount {
   target_system : Byte
   target_component : Byte
   count : UInt32
   mission_type : Byte
   opaque_id : UInt32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MissionCount with Eq::{not_equal, equal}
@@ -3449,11 +3495,12 @@ pub fn MissionCount::decode_payload(
 ///|
 /// Delete all mission items at once.
 /// - MAVLink Message `MISSION_CLEAR_ALL` (ID: 45, CRC_EXTRA: 232, base_len: 2B, max_len: 3B)
+#derive(Eq, Debug)
 pub(all) struct MissionClearAll {
   target_system : Byte
   target_component : Byte
   mission_type : Byte
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MissionClearAll with Eq::{not_equal, equal}
@@ -3522,9 +3569,10 @@ pub fn MissionClearAll::decode_payload(
 ///|
 /// A certain mission item has been reached.
 /// - MAVLink Message `MISSION_ITEM_REACHED` (ID: 46, CRC_EXTRA: 11, base_len: 2B, max_len: 2B)
+#derive(Eq, Debug)
 pub(all) struct MissionItemReached {
   seq : UInt32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MissionItemReached with Eq::{not_equal, equal}
@@ -3580,13 +3628,14 @@ pub fn MissionItemReached::decode_payload(
 ///|
 /// Acknowledgment message during waypoint handling.
 /// - MAVLink Message `MISSION_ACK` (ID: 47, CRC_EXTRA: 153, base_len: 3B, max_len: 8B)
+#derive(Eq, Debug)
 pub(all) struct MissionAck {
   target_system : Byte
   target_component : Byte
   mav_type : Byte
   mission_type : Byte
   opaque_id : UInt32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MissionAck with Eq::{not_equal, equal}
@@ -3665,12 +3714,13 @@ pub fn MissionAck::decode_payload(
 ///|
 /// Request the information of the mission item with the sequence number seq.
 /// - MAVLink Message `MISSION_REQUEST_INT` (ID: 51, CRC_EXTRA: 196, base_len: 4B, max_len: 5B)
+#derive(Eq, Debug)
 pub(all) struct MissionRequestInt {
   target_system : Byte
   target_component : Byte
   seq : UInt32
   mission_type : Byte
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MissionRequestInt with Eq::{not_equal, equal}
@@ -3744,6 +3794,7 @@ pub fn MissionRequestInt::decode_payload(
 ///|
 /// The PPM values of the RC channels received.
 /// - MAVLink Message `RC_CHANNELS` (ID: 65, CRC_EXTRA: 118, base_len: 42B, max_len: 42B)
+#derive(Eq, Debug)
 pub(all) struct RcChannels {
   time_boot_ms : UInt32
   chancount : Byte
@@ -3766,7 +3817,7 @@ pub(all) struct RcChannels {
   chan17_raw : UInt32
   chan18_raw : UInt32
   rssi : Byte
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend RcChannels with Eq::{not_equal, equal}
@@ -3944,6 +3995,7 @@ pub fn RcChannels::decode_payload(
 ///|
 /// This message provides an API for manually controlling the vehicle using standard joystick axes.
 /// - MAVLink Message `MANUAL_CONTROL` (ID: 69, CRC_EXTRA: 243, base_len: 11B, max_len: 18B)
+#derive(Eq, Debug)
 pub(all) struct ManualControl {
   target : Byte
   x : Int32
@@ -3955,7 +4007,7 @@ pub(all) struct ManualControl {
   enabled_extensions : Byte
   s : Int32
   t : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ManualControl with Eq::{not_equal, equal}
@@ -4059,6 +4111,7 @@ pub fn ManualControl::decode_payload(
 ///|
 /// Message encoding a mission item using integer latitude/longitude in degE7.
 /// - MAVLink Message `MISSION_ITEM_INT` (ID: 73, CRC_EXTRA: 38, base_len: 37B, max_len: 38B)
+#derive(Eq, Debug)
 pub(all) struct MissionItemInt {
   target_system : Byte
   target_component : Byte
@@ -4075,7 +4128,7 @@ pub(all) struct MissionItemInt {
   y : Int32
   z : Float
   mission_type : Byte
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MissionItemInt with Eq::{not_equal, equal}
@@ -4220,6 +4273,7 @@ pub fn MissionItemInt::decode_payload(
 ///|
 /// Metrics typically displayed on a HUD for fixed wing aircraft.
 /// - MAVLink Message `VFR_HUD` (ID: 74, CRC_EXTRA: 20, base_len: 20B, max_len: 20B)
+#derive(Eq, Debug)
 pub(all) struct VfrHud {
   airspeed : Float
   groundspeed : Float
@@ -4227,7 +4281,7 @@ pub(all) struct VfrHud {
   throttle : UInt32
   alt : Float
   climb : Float
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend VfrHud with Eq::{not_equal, equal}
@@ -4305,6 +4359,7 @@ pub fn VfrHud::decode_payload(
 ///|
 /// Message encoding a command with parameters as scaled integers.
 /// - MAVLink Message `COMMAND_INT` (ID: 75, CRC_EXTRA: 158, base_len: 35B, max_len: 35B)
+#derive(Eq, Debug)
 pub(all) struct CommandInt {
   target_system : Byte
   target_component : Byte
@@ -4319,7 +4374,7 @@ pub(all) struct CommandInt {
   x : Int32
   y : Int32
   z : Float
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend CommandInt with Eq::{not_equal, equal}
@@ -4449,6 +4504,7 @@ pub fn CommandInt::decode_payload(
 ///|
 /// Send a command with up to seven parameters to the MAV.
 /// - MAVLink Message `COMMAND_LONG` (ID: 76, CRC_EXTRA: 152, base_len: 33B, max_len: 33B)
+#derive(Eq, Debug)
 pub(all) struct CommandLong {
   target_system : Byte
   target_component : Byte
@@ -4461,7 +4517,7 @@ pub(all) struct CommandLong {
   param5 : Float
   param6 : Float
   param7 : Float
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend CommandLong with Eq::{not_equal, equal}
@@ -4579,6 +4635,7 @@ pub fn CommandLong::decode_payload(
 ///|
 /// Report status of a command. Includes feedback whether the command was executed.
 /// - MAVLink Message `COMMAND_ACK` (ID: 77, CRC_EXTRA: 143, base_len: 3B, max_len: 10B)
+#derive(Eq, Debug)
 pub(all) struct CommandAck {
   command : UInt32
   result : Byte
@@ -4586,7 +4643,7 @@ pub(all) struct CommandAck {
   result_param2 : Int32
   target_system : Byte
   target_component : Byte
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend CommandAck with Eq::{not_equal, equal}
@@ -4677,11 +4734,12 @@ pub fn CommandAck::decode_payload(
 ///|
 /// Cancel a long running command.
 /// - MAVLink Message `COMMAND_CANCEL` (ID: 80, CRC_EXTRA: 14, base_len: 4B, max_len: 4B)
+#derive(Eq, Debug)
 pub(all) struct CommandCancel {
   target_system : Byte
   target_component : Byte
   command : UInt32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend CommandCancel with Eq::{not_equal, equal}
@@ -4747,6 +4805,7 @@ pub fn CommandCancel::decode_payload(
 ///|
 /// Sets a desired vehicle attitude. Used by an external controller to command the vehicle.
 /// - MAVLink Message `SET_ATTITUDE_TARGET` (ID: 82, CRC_EXTRA: 49, base_len: 39B, max_len: 39B)
+#derive(Eq, Debug)
 pub(all) struct SetAttitudeTarget {
   time_boot_ms : UInt32
   target_system : Byte
@@ -4757,7 +4816,7 @@ pub(all) struct SetAttitudeTarget {
   body_pitch_rate : Float
   body_yaw_rate : Float
   thrust : Float
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend SetAttitudeTarget with Eq::{not_equal, equal}
@@ -4873,12 +4932,13 @@ pub fn SetAttitudeTarget::decode_payload(
 ///|
 /// Time synchronization message.
 /// - MAVLink Message `TIMESYNC` (ID: 111, CRC_EXTRA: 34, base_len: 16B, max_len: 18B)
+#derive(Eq, Debug)
 pub(all) struct Timesync {
   tc1 : Int64
   ts1 : Int64
   target_system : Byte
   target_component : Byte
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend Timesync with Eq::{not_equal, equal}
@@ -4949,6 +5009,7 @@ pub fn Timesync::decode_payload(
 ///|
 /// Distance sensor information for an onboard rangefinder.
 /// - MAVLink Message `DISTANCE_SENSOR` (ID: 132, CRC_EXTRA: 85, base_len: 14B, max_len: 39B)
+#derive(Eq, Debug)
 pub(all) struct DistanceSensor {
   time_boot_ms : UInt32
   min_distance : UInt32
@@ -4962,7 +5023,7 @@ pub(all) struct DistanceSensor {
   vertical_fov : Float
   quaternion : FixedArray[Float]
   signal_quality : Byte
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend DistanceSensor with Eq::{not_equal, equal}
@@ -5099,6 +5160,7 @@ pub fn DistanceSensor::decode_payload(
 ///|
 /// Battery information.
 /// - MAVLink Message `BATTERY_STATUS` (ID: 147, CRC_EXTRA: 154, base_len: 36B, max_len: 54B)
+#derive(Eq, Debug)
 pub(all) struct BatteryStatus {
   id : Byte
   battery_function : Byte
@@ -5114,7 +5176,7 @@ pub(all) struct BatteryStatus {
   voltages_ext : FixedArray[UInt32]
   mode : Byte
   fault_bitmask : UInt32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend BatteryStatus with Eq::{not_equal, equal}
@@ -5273,6 +5335,7 @@ pub fn BatteryStatus::decode_payload(
 ///|
 /// Version and capability of autopilot software.
 /// - MAVLink Message `AUTOPILOT_VERSION` (ID: 148, CRC_EXTRA: 178, base_len: 60B, max_len: 78B)
+#derive(Eq, Debug)
 pub(all) struct AutopilotVersion {
   capabilities : UInt64
   flight_sw_version : UInt32
@@ -5286,7 +5349,7 @@ pub(all) struct AutopilotVersion {
   product_id : UInt32
   uid : UInt64
   uid2 : FixedArray[Byte]
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend AutopilotVersion with Eq::{not_equal, equal}
@@ -5453,10 +5516,11 @@ pub fn AutopilotVersion::decode_payload(
 ///|
 /// Provides state for additional features.
 /// - MAVLink Message `EXTENDED_SYS_STATE` (ID: 245, CRC_EXTRA: 130, base_len: 2B, max_len: 2B)
+#derive(Eq, Debug)
 pub(all) struct ExtendedSysState {
   vtol_state : Byte
   landed_state : Byte
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ExtendedSysState with Eq::{not_equal, equal}
@@ -5517,12 +5581,13 @@ pub fn ExtendedSysState::decode_payload(
 ///|
 /// Status text message.
 /// - MAVLink Message `STATUSTEXT` (ID: 253, CRC_EXTRA: 83, base_len: 51B, max_len: 54B)
+#derive(Eq, Debug)
 pub(all) struct Statustext {
   severity : Byte
   text : String
   id : UInt32
   chunk_seq : Byte
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend Statustext with Eq::{not_equal, equal}
@@ -5596,11 +5661,12 @@ pub fn Statustext::decode_payload(
 ///|
 /// Send a debug value. The index is used to discriminate between values.
 /// - MAVLink Message `DEBUG` (ID: 254, CRC_EXTRA: 46, base_len: 9B, max_len: 9B)
+#derive(Eq, Debug)
 pub(all) struct MavDebug {
   time_boot_ms : UInt32
   ind : Byte
   value : Float
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavDebug with Eq::{not_equal, equal}
@@ -5663,11 +5729,12 @@ pub fn MavDebug::decode_payload(
 ///|
 /// An ack for a LOGGING_DATA_ACKED message (requires 24-bit MAVLink v2 message ID).
 /// - MAVLink Message `LOGGING_ACK` (ID: 268, CRC_EXTRA: 14, base_len: 4B, max_len: 4B)
+#derive(Eq, Debug)
 pub(all) struct LoggingAck {
   target_system : Byte
   target_component : Byte
   sequence : UInt32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend LoggingAck with Eq::{not_equal, equal}
@@ -5733,13 +5800,14 @@ pub fn LoggingAck::decode_payload(
 ///|
 /// This message is sent to the MAV to write a partial list. If start index == end index, only one item will be transmitted / updated.
 /// - MAVLink Message `MISSION_WRITE_PARTIAL_LIST` (ID: 38, CRC_EXTRA: 9, base_len: 6B, max_len: 7B)
+#derive(Eq, Debug)
 pub(all) struct MissionWritePartialList {
   target_system : Byte
   target_component : Byte
   start_index : Int32
   end_index : Int32
   mission_type : Byte
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MissionWritePartialList with Eq::{not_equal, equal}
@@ -5818,6 +5886,7 @@ pub fn MissionWritePartialList::decode_payload(
 ///|
 /// Message encoding a mission item (legacy floating-point coordinates).
 /// - MAVLink Message `MISSION_ITEM` (ID: 39, CRC_EXTRA: 254, base_len: 37B, max_len: 38B)
+#derive(Eq, Debug)
 pub(all) struct MissionItem {
   target_system : Byte
   target_component : Byte
@@ -5834,7 +5903,7 @@ pub(all) struct MissionItem {
   y : Float
   z : Float
   mission_type : Byte
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MissionItem with Eq::{not_equal, equal}
@@ -5979,6 +6048,7 @@ pub fn MissionItem::decode_payload(
 ///|
 /// Reports the current commanded vehicle attitude as specified by the autopilot.
 /// - MAVLink Message `ATTITUDE_TARGET` (ID: 83, CRC_EXTRA: 22, base_len: 37B, max_len: 37B)
+#derive(Eq, Debug)
 pub(all) struct AttitudeTarget {
   time_boot_ms : UInt32
   type_mask : Byte
@@ -5987,7 +6057,7 @@ pub(all) struct AttitudeTarget {
   body_pitch_rate : Float
   body_yaw_rate : Float
   thrust : Float
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend AttitudeTarget with Eq::{not_equal, equal}
@@ -6091,6 +6161,7 @@ pub fn AttitudeTarget::decode_payload(
 ///|
 /// Sets a desired vehicle position in a local north-east-down coordinate frame.
 /// - MAVLink Message `SET_POSITION_TARGET_LOCAL_NED` (ID: 84, CRC_EXTRA: 143, base_len: 53B, max_len: 53B)
+#derive(Eq, Debug)
 pub(all) struct SetPositionTargetLocalNed {
   time_boot_ms : UInt32
   target_system : Byte
@@ -6108,7 +6179,7 @@ pub(all) struct SetPositionTargetLocalNed {
   afz : Float
   yaw : Float
   yaw_rate : Float
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend SetPositionTargetLocalNed with Eq::{not_equal, equal}
@@ -6256,6 +6327,7 @@ pub fn SetPositionTargetLocalNed::decode_payload(
 ///|
 /// Reports the current commanded vehicle position, velocity, and acceleration as specified by the autopilot.
 /// - MAVLink Message `POSITION_TARGET_LOCAL_NED` (ID: 85, CRC_EXTRA: 140, base_len: 51B, max_len: 51B)
+#derive(Eq, Debug)
 pub(all) struct PositionTargetLocalNed {
   time_boot_ms : UInt32
   coordinate_frame : Byte
@@ -6271,7 +6343,7 @@ pub(all) struct PositionTargetLocalNed {
   afz : Float
   yaw : Float
   yaw_rate : Float
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend PositionTargetLocalNed with Eq::{not_equal, equal}
@@ -6407,6 +6479,7 @@ pub fn PositionTargetLocalNed::decode_payload(
 ///|
 /// Optical flow from a flow sensor (e.g. optical mouse sensor).
 /// - MAVLink Message `OPTICAL_FLOW` (ID: 100, CRC_EXTRA: 175, base_len: 26B, max_len: 34B)
+#derive(Eq, Debug)
 pub(all) struct OpticalFlow {
   time_usec : UInt64
   sensor_id : Byte
@@ -6418,7 +6491,7 @@ pub(all) struct OpticalFlow {
   ground_distance : Float
   flow_rate_x : Float
   flow_rate_y : Float
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend OpticalFlow with Eq::{not_equal, equal}
@@ -6533,6 +6606,7 @@ pub fn OpticalFlow::decode_payload(
 ///|
 /// The IMU readings in SI units in NED body frame.
 /// - MAVLink Message `HIGHRES_IMU` (ID: 105, CRC_EXTRA: 93, base_len: 62B, max_len: 63B)
+#derive(Eq, Debug)
 pub(all) struct HighresImu {
   time_usec : UInt64
   xacc : Float
@@ -6550,7 +6624,7 @@ pub(all) struct HighresImu {
   temperature : Float
   fields_updated : UInt32
   id : Byte
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend HighresImu with Eq::{not_equal, equal}
@@ -6701,12 +6775,13 @@ pub fn HighresImu::decode_payload(
 ///|
 /// File transfer protocol message: https://mavlink.io/en/services/ftp.html.
 /// - MAVLink Message `FILE_TRANSFER_PROTOCOL` (ID: 110, CRC_EXTRA: 84, base_len: 254B, max_len: 254B)
+#derive(Eq, Debug)
 pub(all) struct FileTransferProtocol {
   target_network : Byte
   target_system : Byte
   target_component : Byte
   payload : FixedArray[Byte]
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend FileTransferProtocol with Eq::{not_equal, equal}
@@ -6787,6 +6862,7 @@ pub fn FileTransferProtocol::decode_payload(
 ///|
 /// Contains the home position.
 /// - MAVLink Message `HOME_POSITION` (ID: 242, CRC_EXTRA: 104, base_len: 52B, max_len: 60B)
+#derive(Eq, Debug)
 pub(all) struct HomePosition {
   latitude : Int32
   longitude : Int32
@@ -6799,7 +6875,7 @@ pub(all) struct HomePosition {
   approach_y : Float
   approach_z : Float
   time_usec : UInt64
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend HomePosition with Eq::{not_equal, equal}
@@ -6930,6 +7006,7 @@ pub fn HomePosition::decode_payload(
 ///|
 /// A message containing logged data (requires 24-bit MAVLink v2 message ID).
 /// - MAVLink Message `LOGGING_DATA` (ID: 266, CRC_EXTRA: 193, base_len: 255B, max_len: 255B)
+#derive(Eq, Debug)
 pub(all) struct LoggingData {
   target_system : Byte
   target_component : Byte
@@ -6937,7 +7014,7 @@ pub(all) struct LoggingData {
   length : Byte
   first_message_offset : Byte
   data : FixedArray[Byte]
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend LoggingData with Eq::{not_equal, equal}
@@ -7035,12 +7112,13 @@ pub fn LoggingData::decode_payload(
 ///|
 /// Request to read the value of a parameter with either the param_id string id or param_index.
 /// - MAVLink Message `PARAM_EXT_REQUEST_READ` (ID: 320, CRC_EXTRA: 243, base_len: 20B, max_len: 20B)
+#derive(Eq, Debug)
 pub(all) struct ParamExtRequestRead {
   target_system : Byte
   target_component : Byte
   param_id : String
   param_index : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ParamExtRequestRead with Eq::{not_equal, equal}
@@ -7111,10 +7189,11 @@ pub fn ParamExtRequestRead::decode_payload(
 ///|
 /// Request all parameters of this component.
 /// - MAVLink Message `PARAM_EXT_REQUEST_LIST` (ID: 321, CRC_EXTRA: 88, base_len: 2B, max_len: 2B)
+#derive(Eq, Debug)
 pub(all) struct ParamExtRequestList {
   target_system : Byte
   target_component : Byte
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ParamExtRequestList with Eq::{not_equal, equal}
@@ -7175,13 +7254,14 @@ pub fn ParamExtRequestList::decode_payload(
 ///|
 /// Emit the value of a parameter.
 /// - MAVLink Message `PARAM_EXT_VALUE` (ID: 322, CRC_EXTRA: 243, base_len: 149B, max_len: 149B)
+#derive(Eq, Debug)
 pub(all) struct ParamExtValue {
   param_id : String
   param_value : String
   param_type : Byte
   param_count : UInt32
   param_index : UInt32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ParamExtValue with Eq::{not_equal, equal}
@@ -7257,13 +7337,14 @@ pub fn ParamExtValue::decode_payload(
 ///|
 /// Set a parameter value.
 /// - MAVLink Message `PARAM_EXT_SET` (ID: 323, CRC_EXTRA: 78, base_len: 147B, max_len: 147B)
+#derive(Eq, Debug)
 pub(all) struct ParamExtSet {
   target_system : Byte
   target_component : Byte
   param_id : String
   param_value : String
   param_type : Byte
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ParamExtSet with Eq::{not_equal, equal}
@@ -7339,12 +7420,13 @@ pub fn ParamExtSet::decode_payload(
 ///|
 /// Response from a PARAM_EXT_SET message.
 /// - MAVLink Message `PARAM_EXT_ACK` (ID: 324, CRC_EXTRA: 132, base_len: 146B, max_len: 146B)
+#derive(Eq, Debug)
 pub(all) struct ParamExtAck {
   param_id : String
   param_value : String
   param_type : Byte
   param_result : Byte
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ParamExtAck with Eq::{not_equal, equal}
@@ -7550,6 +7632,7 @@ pub fn lookup_message_name(msgid : UInt32) -> String? {
 
 ///|
 /// Unified top-level MAVLink dialect message sum type.
+#derive(Eq, Debug)
 pub(all) enum MavMessage {
   MsgHeartbeat(Heartbeat)
   MsgSysStatus(SysStatus)
@@ -7611,7 +7694,7 @@ pub(all) enum MavMessage {
   MsgParamExtValue(ParamExtValue)
   MsgParamExtSet(ParamExtSet)
   MsgParamExtAck(ParamExtAck)
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavMessage with Eq::{not_equal, equal}

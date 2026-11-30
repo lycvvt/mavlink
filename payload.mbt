@@ -1,8 +1,9 @@
 ///|
 /// Little-endian binary buffer builder for MAVLink message payloads.
+#derive(Eq, Debug)
 pub(all) struct PayloadWriter {
   buf : Array[Byte]
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend PayloadWriter with Eq::{not_equal, equal}
@@ -178,11 +179,12 @@ pub fn truncate_trailing_zeros(payload : Bytes) -> Bytes {
 ///|
 /// Little-endian binary reader for MAVLink payloads with automatic MAVLink v2
 /// zero-extension for truncated trailing bytes and extension fields.
+#derive(Eq, Debug)
 pub(all) struct PayloadReader {
   data : Bytes
   mut pos : Int32
   mut zero_extend : Bool
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend PayloadReader with Eq::{not_equal, equal}

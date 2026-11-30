@@ -272,12 +272,13 @@ pub fn generate_moonbit_code(schema : DialectSchema) -> String {
     } else {
       sb.write_string("/// MAVLink enum `" + en.name + "`.\n")
     }
+    sb.write_string("#derive(Eq, Debug)\n")
     sb.write_string("pub(all) enum " + enum_pascal + " {\n")
     for entry in en.entries {
       let var_name = enum_entry_variant_name(en.name, entry.name)
       sb.write_string("  " + var_name + "\n")
     }
-    sb.write_string("} derive(Eq, Debug)\n\n")
+    sb.write_string("}\n\n")
     sb.write_string("///|\n")
     sb.write_string(
       "pub extend " + enum_pascal + " with Eq::{not_equal, equal}\n\n",
@@ -365,13 +366,14 @@ pub fn generate_moonbit_code(schema : DialectSchema) -> String {
       int_to_dec(msg.max_payload_len) +
       "B)\n",
     )
+    sb.write_string("#derive(Eq, Debug)\n")
     sb.write_string("pub(all) struct " + msg_pascal + " {\n")
     for f in msg.fields {
       let fname = sanitize_field_name(f.name)
       let ftype = field_moonbit_type(f.parsed_type)
       sb.write_string("  " + fname + " : " + ftype + "\n")
     }
-    sb.write_string("} derive(Eq, Debug)\n\n")
+    sb.write_string("}\n\n")
     sb.write_string("///|\n")
     sb.write_string(
       "pub extend " + msg_pascal + " with Eq::{not_equal, equal}\n\n",
@@ -587,12 +589,13 @@ pub fn generate_moonbit_code(schema : DialectSchema) -> String {
 
     sb.write_string("///|\n")
     sb.write_string("/// Unified top-level MAVLink dialect message sum type.\n")
+    sb.write_string("#derive(Eq, Debug)\n")
     sb.write_string("pub(all) enum MavMessage {\n")
     for msg in schema.messages {
       let msg_pascal = sanitize_type_name(to_pascal_case(msg.name))
       sb.write_string("  Msg" + msg_pascal + "(" + msg_pascal + ")\n")
     }
-    sb.write_string("} derive(Eq, Debug)\n\n")
+    sb.write_string("}\n\n")
     sb.write_string("///|\n")
     sb.write_string("pub extend MavMessage with Eq::{not_equal, equal}\n\n")
     sb.write_string("///|\n")

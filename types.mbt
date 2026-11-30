@@ -28,10 +28,11 @@ pub const IFLAG_SIGNED : Byte = b'\x01'
 
 ///|
 /// Protocol wire version selector.
+#derive(Eq, Debug)
 pub(all) enum ProtocolVersion {
   V1
   V2
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ProtocolVersion with Eq::{not_equal, equal}
@@ -42,6 +43,7 @@ pub extend ProtocolVersion with @debug.Debug::{to_repr}
 ///|
 /// Comprehensive error type covering wire framing, checksum verification,
 /// payload serialization, packet signing, and XML schema code generation.
+#derive(Eq, Debug)
 pub(all) enum MavError {
   InvalidMagic(Byte)
   IncompleteFrame(Int32, Int32)
@@ -56,7 +58,7 @@ pub(all) enum MavError {
   InvalidEnumValue(String, UInt32)
   XmlParseError(String)
   SchemaError(String)
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavError with Eq::{not_equal, equal}
@@ -66,6 +68,7 @@ pub extend MavError with @debug.Debug::{to_repr}
 
 ///|
 /// Metadata header for a MAVLink v1 or v2 packet.
+#derive(Eq, Debug)
 pub(all) struct MavHeader {
   version : ProtocolVersion
   incompat_flags : Byte
@@ -74,7 +77,7 @@ pub(all) struct MavHeader {
   sysid : Byte
   compid : Byte
   msgid : UInt32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavHeader with Eq::{not_equal, equal}
@@ -119,11 +122,12 @@ pub fn MavHeader::new_v1(
 /// - `link_id`: 8-bit communication channel identifier
 /// - `timestamp`: 48-bit timestamp in 10-microsecond units since Jan 1, 2015 GMT
 /// - `signature`: 6-byte (48-bit) truncated SHA-256 digest
+#derive(Eq, Debug)
 pub(all) struct MavSignature {
   link_id : Byte
   timestamp : UInt64
   signature : FixedArray[Byte]
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavSignature with Eq::{not_equal, equal}
@@ -133,12 +137,13 @@ pub extend MavSignature with @debug.Debug::{to_repr}
 
 ///|
 /// Decoded or ready-to-encode raw MAVLink wire frame.
+#derive(Eq, Debug)
 pub(all) struct MavFrame {
   header : MavHeader
   payload : Bytes
   checksum : UInt32
   signature : MavSignature?
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavFrame with Eq::{not_equal, equal}

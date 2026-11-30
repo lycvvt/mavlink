@@ -1,5 +1,6 @@
 ///|
 /// Primitive element types defined in the official MAVLink XML schema.
+#derive(Eq, Debug)
 pub(all) enum MavPrimitiveType {
   UInt8
   Int8
@@ -12,7 +13,7 @@ pub(all) enum MavPrimitiveType {
   Float32
   Float64
   Char
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavPrimitiveType with Eq::{not_equal, equal}
@@ -33,10 +34,11 @@ pub fn MavPrimitiveType::byte_size(self : MavPrimitiveType) -> Int32 {
 
 ///|
 /// Parsed field type representation (scalar or fixed-length array).
+#derive(Eq, Debug)
 pub(all) enum MavFieldType {
   Scalar(MavPrimitiveType, Bool)
   FixedArrayType(MavPrimitiveType, Int32)
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MavFieldType with Eq::{not_equal, equal}
@@ -95,11 +97,12 @@ pub fn parse_mav_field_type(
 
 ///|
 /// Single `<entry>` inside a MAVLink `<enum>`.
+#derive(Eq, Debug)
 pub(all) struct XmlEnumEntry {
   name : String
   value : UInt32
   description : String
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend XmlEnumEntry with Eq::{not_equal, equal}
@@ -109,12 +112,13 @@ pub extend XmlEnumEntry with @debug.Debug::{to_repr}
 
 ///|
 /// Parsed `<enum>` definition from a MAVLink XML file.
+#derive(Eq, Debug)
 pub(all) struct XmlEnumDef {
   name : String
   bitmask : Bool
   description : String
   entries : Array[XmlEnumEntry]
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend XmlEnumDef with Eq::{not_equal, equal}
@@ -124,6 +128,7 @@ pub extend XmlEnumDef with @debug.Debug::{to_repr}
 
 ///|
 /// Parsed `<field>` definition inside a MAVLink `<message>`, enriched with wire layout metadata.
+#derive(Eq, Debug)
 pub(all) struct XmlFieldDef {
   wire_type : String
   parsed_type : MavFieldType
@@ -133,7 +138,7 @@ pub(all) struct XmlFieldDef {
   description : String
   is_extension : Bool
   wire_offset : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend XmlFieldDef with Eq::{not_equal, equal}
@@ -144,6 +149,7 @@ pub extend XmlFieldDef with @debug.Debug::{to_repr}
 ///|
 /// Parsed `<message>` definition from a MAVLink XML file, including wire-reordered fields
 /// and precomputed `crc_extra`, `base_payload_len`, and `max_payload_len`.
+#derive(Eq, Debug)
 pub(all) struct XmlMessageDef {
   id : UInt32
   name : String
@@ -153,7 +159,7 @@ pub(all) struct XmlMessageDef {
   base_payload_len : Int32
   max_payload_len : Int32
   crc_extra : Byte
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend XmlMessageDef with Eq::{not_equal, equal}
@@ -163,13 +169,14 @@ pub extend XmlMessageDef with @debug.Debug::{to_repr}
 
 ///|
 /// Complete parsed MAVLink XML dialect schema (`<mavlink>`).
+#derive(Eq, Debug)
 pub(all) struct DialectSchema {
   version : Int32
   dialect : Int32
   includes : Array[String]
   enums : Array[XmlEnumDef]
   messages : Array[XmlMessageDef]
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend DialectSchema with Eq::{not_equal, equal}

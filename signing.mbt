@@ -119,11 +119,12 @@ pub fn sha256_digest(input : Bytes) -> FixedArray[Byte] {
 /// - `link_id` identifies the communication link (`0..255`).
 /// - `timestamp` is a 48-bit monotonically increasing counter in 10-microsecond units since 2015-01-01.
 /// - Signature is the first 6 bytes of `SHA256(secret_key || frame_without_sig || link_id || timestamp_le6)`.
+#derive(Eq, Debug)
 pub(all) struct SigningContext {
   secret_key : FixedArray[Byte]
   link_id : Byte
   mut timestamp : UInt64
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend SigningContext with Eq::{not_equal, equal}

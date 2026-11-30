@@ -2,9 +2,9 @@
 
 > **项目名称**：`mavlink` — 纯 MoonBit 实现的 MAVLink v2/v1 无人机通信协议栈、微服务状态机与官方 XML 自动代码生成器  
 > **GitHub 仓库**：[https://github.com/lycvvt/mavlink](https://github.com/lycvvt/mavlink)  
-> **Mooncakes 包名**：`lycvvt/mavlink` (`v0.4.0`)  
+> **Mooncakes 包名**：`lycvvt/mavlink` (`v0.4.1`)  
 > **参赛者账号**：[`lycvvt`](https://github.com/lycvvt)  
-> **工具链版本**：`moon 0.1.20261028 (e1e1f15 2026-10-28)` / `moonc v0.10.18+6c83a7f62`
+> **工具链版本**：`moonc v1.0.0-rc1+3c0520448 (2026-11-26)` / `moon 0.1.20261126 (ccd306a)`
 
 ---
 

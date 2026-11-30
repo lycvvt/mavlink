@@ -1,5 +1,6 @@
 ///|
 /// Per-node link health and telemetry status tracked by `HeartbeatMonitor`.
+#derive(Eq, Debug)
 pub(all) struct NodeLinkStatus {
   sysid : Byte
   compid : Byte
@@ -14,7 +15,7 @@ pub(all) struct NodeLinkStatus {
   mut received_frames : Int32
   mut dropped_frames : Int32
   mut last_seq : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend NodeLinkStatus with Eq::{not_equal, equal}
@@ -24,10 +25,11 @@ pub extend NodeLinkStatus with @debug.Debug::{to_repr}
 
 ///|
 /// Multi-node MAVLink v2 heartbeat and link quality monitor.
+#derive(Eq, Debug)
 pub(all) struct HeartbeatMonitor {
   timeout_ms : UInt64
   nodes : Array[NodeLinkStatus]
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend HeartbeatMonitor with Eq::{not_equal, equal}
@@ -173,12 +175,13 @@ pub fn HeartbeatMonitor::node_packet_loss_ratio(
 
 ///|
 /// Onboard parameter entry stored in `ParameterServer` or `ParameterClient`.
+#derive(Eq, Debug)
 pub(all) struct ParameterEntry {
   param_id : String
   mut param_value : Float
   param_type : Byte
   param_index : UInt32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ParameterEntry with Eq::{not_equal, equal}
@@ -188,13 +191,14 @@ pub extend ParameterEntry with @debug.Debug::{to_repr}
 
 ///|
 /// State of the `ParameterClient` synchronization state machine.
+#derive(Eq, Debug)
 pub(all) enum ParamSyncState {
   Idle
   ListingAll
   WritingParam(String, Float, Byte)
   Synced
   Failed(String)
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ParamSyncState with Eq::{not_equal, equal}
@@ -205,6 +209,7 @@ pub extend ParamSyncState with @debug.Debug::{to_repr}
 ///|
 /// GCS-side MAVLink Parameter Protocol client supporting full list synchronization,
 /// missing index gap recovery, and verified `PARAM_SET` transactions.
+#derive(Eq, Debug)
 pub(all) struct ParameterClient {
   target_system : Byte
   target_component : Byte
@@ -215,7 +220,7 @@ pub(all) struct ParameterClient {
   mut last_action_ms : UInt64
   mut retries : Int32
   params : Array[ParameterEntry]
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ParameterClient with Eq::{not_equal, equal}
@@ -430,11 +435,12 @@ pub fn ParameterClient::get_param(
 ///|
 /// Vehicle-side MAVLink Parameter Protocol server supporting `PARAM_REQUEST_LIST`,
 /// `PARAM_REQUEST_READ` (by index or ID), and `PARAM_SET`.
+#derive(Eq, Debug)
 pub(all) struct ParameterServer {
   sysid : Byte
   compid : Byte
   params : Array[ParameterEntry]
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ParameterServer with Eq::{not_equal, equal}
@@ -555,6 +561,7 @@ pub fn ParameterServer::handle_message(
 
 ///|
 /// State of a MAVLink Mission Upload or Download transaction.
+#derive(Eq, Debug)
 pub(all) enum MissionTxState {
   Idle
   AwaitingRequest
@@ -562,7 +569,7 @@ pub(all) enum MissionTxState {
   AwaitingItem(UInt32)
   Completed
   Failed(MavMissionResult)
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MissionTxState with Eq::{not_equal, equal}
@@ -572,6 +579,7 @@ pub extend MissionTxState with @debug.Debug::{to_repr}
 
 ///|
 /// GCS-side MAVLink Mission Upload state machine (`MISSION_COUNT` -> `MISSION_REQUEST_INT` -> `MISSION_ITEM_INT` -> `MISSION_ACK`).
+#derive(Eq, Debug)
 pub(all) struct MissionUploadClient {
   target_system : Byte
   target_component : Byte
@@ -583,7 +591,7 @@ pub(all) struct MissionUploadClient {
   mut retries : Int32
   mut last_requested_seq : Int32
   items : Array[MissionItemInt]
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MissionUploadClient with Eq::{not_equal, equal}
@@ -731,6 +739,7 @@ pub fn MissionUploadClient::poll_timeout(
 
 ///|
 /// GCS-side MAVLink Mission Download state machine (`MISSION_REQUEST_LIST` -> `MISSION_COUNT` -> `MISSION_REQUEST_INT` -> `MISSION_ITEM_INT` -> `MISSION_ACK`).
+#derive(Eq, Debug)
 pub(all) struct MissionDownloadClient {
   target_system : Byte
   target_component : Byte
@@ -742,7 +751,7 @@ pub(all) struct MissionDownloadClient {
   mut last_action_ms : UInt64
   mut retries : Int32
   downloaded_items : Array[MissionItemInt]
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MissionDownloadClient with Eq::{not_equal, equal}
@@ -863,6 +872,7 @@ pub fn MissionDownloadClient::on_message(
 
 ///|
 /// Vehicle-side MAVLink Mission Protocol server supporting upload, download, clear, and current waypoint selection.
+#derive(Eq, Debug)
 pub(all) struct MissionServer {
   sysid : Byte
   compid : Byte
@@ -871,7 +881,7 @@ pub(all) struct MissionServer {
   mut uploading : Bool
   staging_items : Array[MissionItemInt]
   stored_items : Array[MissionItemInt]
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MissionServer with Eq::{not_equal, equal}
@@ -1044,13 +1054,14 @@ pub fn MissionServer::handle_message(
 
 ///|
 /// Execution state of a MAVLink Command transaction (`COMMAND_LONG` #76 / `COMMAND_ACK` #77).
+#derive(Eq, Debug)
 pub(all) enum CommandTxState {
   Idle
   Pending(UInt32, Byte)
   InProgress(UInt32, Byte)
   Finished(UInt32, MavResult)
   TimedOut(UInt32)
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend CommandTxState with Eq::{not_equal, equal}
@@ -1061,6 +1072,7 @@ pub extend CommandTxState with @debug.Debug::{to_repr}
 ///|
 /// GCS-side MAVLink Command Protocol state machine with automatic `confirmation` counter
 /// increment on retransmission, `MAV_RESULT_IN_PROGRESS` tracking, and `COMMAND_CANCEL`.
+#derive(Eq, Debug)
 pub(all) struct CommandClient {
   target_system : Byte
   target_component : Byte
@@ -1070,7 +1082,7 @@ pub(all) struct CommandClient {
   mut active_cmd : CommandLong?
   mut last_sent_ms : UInt64
   mut retries : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend CommandClient with Eq::{not_equal, equal}
@@ -1221,10 +1233,11 @@ pub fn CommandClient::cancel_active(
 
 ///|
 /// Result of a completed two-way `TIMESYNC` (#111) probe.
+#derive(Eq, Debug)
 pub(all) struct TimesyncSample {
   rtt_ns : Int64
   clock_offset_ns : Int64
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend TimesyncSample with Eq::{not_equal, equal}
@@ -1235,12 +1248,13 @@ pub extend TimesyncSample with @debug.Debug::{to_repr}
 ///|
 /// Two-way MAVLink `TIMESYNC` (#111) clock offset and round-trip latency estimator
 /// with exponential moving average (EMA) jitter smoothing.
+#derive(Eq, Debug)
 pub(all) struct TimesyncEstimator {
   mut sample_count : Int32
   mut min_rtt_ns : Int64
   mut ema_rtt_ns : Int64
   mut ema_offset_ns : Int64
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend TimesyncEstimator with Eq::{not_equal, equal}
@@ -1326,6 +1340,7 @@ pub fn TimesyncEstimator::on_probe_return(
 
 ///|
 /// Official MAVLink FTP opcodes carried inside the 251-byte `FILE_TRANSFER_PROTOCOL` (#110) payload.
+#derive(Eq, Debug)
 pub(all) enum FtpOpcode {
   FtpNone
   TerminateSession
@@ -1345,7 +1360,7 @@ pub(all) enum FtpOpcode {
   BurstReadFile
   Ack
   Nak
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend FtpOpcode with Eq::{not_equal, equal}
@@ -1406,6 +1421,7 @@ pub fn FtpOpcode::from_byte(b : Byte) -> FtpOpcode? {
 
 ///|
 /// Structured MAVLink FTP sub-packet (12-byte little-endian header + up to 239 data bytes = 251 bytes max).
+#derive(Eq, Debug)
 pub(all) struct FtpPacket {
   seq_number : UInt32
   session : Byte
@@ -1414,7 +1430,7 @@ pub(all) struct FtpPacket {
   burst_complete : Bool
   offset : UInt32
   data : Bytes
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend FtpPacket with Eq::{not_equal, equal}
@@ -1508,12 +1524,13 @@ pub fn FtpPacket::from_file_transfer_protocol(
 
 ///|
 /// Per-message-ID reception counter and byte volume tracked by `TelemetryRateTracker`.
+#derive(Eq, Debug)
 pub(all) struct MessageRateStat {
   msgid : UInt32
   mut frame_count : Int32
   mut payload_bytes : Int32
   mut wire_bytes : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MessageRateStat with Eq::{not_equal, equal}
@@ -1523,11 +1540,12 @@ pub extend MessageRateStat with @debug.Debug::{to_repr}
 
 ///|
 /// Telemetry stream analyzer for computing per-message Hz frequency and link bandwidth utilization.
+#derive(Eq, Debug)
 pub(all) struct TelemetryRateTracker {
   mut total_frames : Int32
   mut total_wire_bytes : Int32
   stats : Array[MessageRateStat]
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend TelemetryRateTracker with Eq::{not_equal, equal}
@@ -1604,12 +1622,13 @@ pub fn TelemetryRateTracker::total_bandwidth_bytes_per_sec(
 
 ///|
 /// Extended 128-byte parameter entry for camera, gimbal, and smart payload subsystems.
+#derive(Eq, Debug)
 pub(all) struct ExtParameterEntry {
   param_id : String
   mut param_value : String
   param_type : Byte
   param_index : UInt32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ExtParameterEntry with Eq::{not_equal, equal}
@@ -1620,11 +1639,12 @@ pub extend ExtParameterEntry with @debug.Debug::{to_repr}
 ///|
 /// Vehicle/payload-side server for the MAVLink Extended Parameter Protocol
 /// (`PARAM_EXT_REQUEST_LIST` #321, `PARAM_EXT_REQUEST_READ` #320, `PARAM_EXT_SET` #323 -> `PARAM_EXT_ACK` #324).
+#derive(Eq, Debug)
 pub(all) struct ExtendedParameterServer {
   sysid : Byte
   compid : Byte
   params : Array[ExtParameterEntry]
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ExtendedParameterServer with Eq::{not_equal, equal}
@@ -1755,12 +1775,13 @@ pub fn ExtendedParameterServer::handle_message(
 
 ///|
 /// GCS-side client for the MAVLink Extended Parameter Protocol (`PARAM_EXT_*` #320..#324).
+#derive(Eq, Debug)
 pub(all) struct ExtendedParameterClient {
   target_system : Byte
   target_component : Byte
   mut last_ack_result : ParamAck?
   params : Array[ExtParameterEntry]
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ExtendedParameterClient with Eq::{not_equal, equal}
@@ -1850,10 +1871,11 @@ pub fn ExtendedParameterClient::on_message(
 
 ///|
 /// Virtual file entry stored inside `FtpServer`.
+#derive(Eq, Debug)
 pub(all) struct FtpVirtualFile {
   path : String
   content : Bytes
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend FtpVirtualFile with Eq::{not_equal, equal}
@@ -1864,11 +1886,12 @@ pub extend FtpVirtualFile with @debug.Debug::{to_repr}
 ///|
 /// Vehicle-side MAVLink FTP (`FILE_TRANSFER_PROTOCOL` #110) virtual filesystem server
 /// supporting `OpenFileRO`, `ReadFile`, `ListDirectory`, `TerminateSession`, and `ResetSessions`.
+#derive(Eq, Debug)
 pub(all) struct FtpServer {
   active_session : Byte
   mut open_file_idx : Int32
   files : Array[FtpVirtualFile]
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend FtpServer with Eq::{not_equal, equal}

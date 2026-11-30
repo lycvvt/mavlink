@@ -4,9 +4,10 @@ pub const X25_INIT_CRC : UInt32 = 0xFFFFU
 
 ///|
 /// Stateful X.25 CRC-16-MCRF4XX accumulator used by MAVLink v1 and v2.
+#derive(Eq, Debug)
 pub(all) struct X25Crc {
   mut value : UInt32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend X25Crc with Eq::{not_equal, equal}
@@ -95,11 +96,12 @@ pub fn crc16_calculate_with_extra(data : Bytes, crc_extra : Byte) -> UInt32 {
 
 ///|
 /// Field descriptor used for MAVLink wire ordering and `CRC_EXTRA` computation.
+#derive(Eq, Debug)
 pub(all) struct CrcFieldSpec {
   wire_type : String
   name : String
   is_extension : Bool
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend CrcFieldSpec with Eq::{not_equal, equal}

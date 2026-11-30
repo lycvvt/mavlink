@@ -83,11 +83,18 @@
 ## 快速开始
 
 ### 环境要求
-- MoonBit CLI 工具链（当前验证版本：`moon 0.1.20261028` / `moonc v0.10.18`）
+- MoonBit CLI 工具链：`moonc >= 1.0.0-rc1`（当前实测验证版本：`moonc v1.0.0-rc1+3c0520448` / `moon 0.1.20261126`）
 
-### 安装依赖
+### 安装方式
+在已有 MoonBit 项目中从 [mooncakes.io](https://mooncakes.io/docs/lycvvt/mavlink) 直接添加依赖：
 ```bash
 moon add lycvvt/mavlink
+```
+或在本地克隆本仓库进行构建与复现：
+```bash
+git clone https://github.com/lycvvt/mavlink.git
+cd mavlink
+moon check && moon test
 ```
 
 ### 运行测试
@@ -239,7 +246,7 @@ let (merged_schema, moonbit_code) = @mavlink.generate_moonbit_from_xml_with_incl
 
 ```text
 mavlink/
-├── moon.mod                            # MoonBit 模块配置清单 (lycvvt/mavlink v0.4.0)
+├── moon.mod                            # MoonBit 模块配置清单 (lycvvt/mavlink v0.4.1)
 ├── moon.pkg                            # 根包导入配置
 ├── LICENSE                             # Apache-2.0 许可证
 ├── NOTICE                              # 第三方知识来源与官方 MAVLink XML Schema 声明
